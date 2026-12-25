@@ -11,7 +11,8 @@ Pro Android je k dispozici i [Tabule.apk](https://github.com/troubajan33-collab/
 ## Co umí
 
 - tři pera s přítlakem, zvýrazňovač, guma, tvary, text, lístky a obrázky
-- výpočet příkladů psaných rukou: `12 + 7 =`
+- výpočet příkladů psaných rukou: závorky, mocniny, odmocniny, zlomky, procenta, faktoriál, π a rovnice s x
+- v psaném textu navíc sin, cos, tg, log a ln
 - světlý a tmavý motiv, velká paleta barev
 - automatické ukládání, historie a verze, export do PNG, PDF a SVG
 
