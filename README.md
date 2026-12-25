@@ -11,7 +11,7 @@ Pro Android je k dispozici i [Tabule.apk](https://github.com/troubajan33-collab/
 ## Co umí
 
 - tři pera s přítlakem, zvýrazňovač, guma, tvary, text, lístky a obrázky
-- tabule bez okrajů, nebo sešit se stránkami A4 a 27 druhy papíru
+- tabule bez okrajů, nebo sešit se stránkami A4 a 36 druhy papíru, obaly a přehledem stránek
 - srovnání nakreslených tvarů: tlačítko Rovné tvary, nebo na konci tahu podržet pero
 - výpočet příkladů psaných rukou: závorky, mocniny, odmocniny, zlomky, procenta, faktoriál, π a rovnice s x
 - v psaném textu navíc sin, cos, tg, log a ln
