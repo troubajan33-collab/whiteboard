@@ -2,12 +2,11 @@
 
 Nekonečná kreslicí tabule pro grafický tablet, telefon i myš. Funguje bez internetu.
 
-## Stáhnout
+## Nainstalovat
 
-- **[Windows: Tabule.exe](https://github.com/troubajan33-collab/whiteboard/raw/main/Tabule.exe)**
-- **[Android: Tabule.apk](https://github.com/troubajan33-collab/whiteboard/raw/main/Tabule.apk)**
+**[Otevřít Tabuli](https://troubajan33-collab.github.io/whiteboard/)** v Chromu nebo Edgi a kliknout na **Nainstalovat**. Funguje na Windows, Macu i Androidu, sama se aktualizuje a po prvním otevření běží i bez internetu.
 
-Programy nejsou podepsané placeným certifikátem, takže Windows před prvním spuštěním ukáže varování: „Další informace“ a „Přesto spustit“. Na Windows je potřeba Microsoft Edge nebo Chrome.
+Pro Android je k dispozici i [Tabule.apk](https://github.com/troubajan33-collab/whiteboard/raw/main/Tabule.apk). [Tabule.exe](https://github.com/troubajan33-collab/whiteboard/raw/main/Tabule.exe) není podepsaný, Windows ho proto obvykle zablokuje.
 
 ## Co umí
 

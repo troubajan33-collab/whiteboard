@@ -54,6 +54,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size
 #pop>div:first-child h3{margin-top:0!important}.pop{overscroll-behavior:contain}
 .pop p{font-size:14px;color:var(--soft);margin:8px 0}.pop kbd{font:600 13px system-ui;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
 #t-more{display:none}
+#inst{top:72px;left:50%;transform:translateX(-50%);padding-left:16px;max-width:calc(100vw - 16px);z-index:7}#inst span{padding-right:10px}#inst .cta{width:auto}
 #calc{padding-left:14px;font-size:18px;max-width:calc(100vw - 16px);z-index:7}#calc span{font-size:15px;padding-right:6px}#calc b{padding-right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#calc input{width:min(230px,50vw);height:44px;border:0;background:none;font-size:18px;user-select:text;-webkit-user-select:text}#calc .cta{width:52px;font-size:20px;padding:0}
 .sw button,.sw label{aspect-ratio:1;min-height:0;display:grid;place-items:center;border-radius:50%;padding:4px;cursor:pointer;position:relative}
 .sw i{width:100%;height:100%;border-radius:50%;border:1px solid #8886;display:block}
@@ -103,6 +104,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--acc);margin:0}
 <div class="bar" id="tools" role="toolbar" aria-label="Nástroje"></div>
 <div class="bar" id="zoom"><button id="zOut" aria-label="Oddálit" title="Oddálit"></button><button id="pct" title="Zobrazit vše"></button><button id="zIn" aria-label="Přiblížit" title="Přiblížit"></button></div>
 <div class="bar" id="selbar" hidden></div>
+<div class="bar" id="inst" hidden><span>Tabule jako aplikace v zařízení</span><button class="cta" id="instGo">Nainstalovat</button><button id="instX" aria-label="Zavřít"></button></div>
 <div class="bar" id="calc" role="status" hidden></div>
 <div class="pop" id="pop" hidden></div>
 <aside id="side" hidden><div class="head"><h2>Historie</h2><button id="sideX" aria-label="Zavřít"></button></div><div class="body" id="sideB"></div></aside>
@@ -439,6 +441,11 @@ addEventListener('keyup',e=>{if(e.key===' ')space=false});
 addEventListener('resize',resize);
 const flush=()=>{if(editing)endEdit();if(dirty)save()};document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 if(!S.mode){const f=()=>{if(!S.mode){applyMode();drawTools();render()}};matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',f);const themeObs=new MutationObserver(f);themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']})}
+/* Instalace z webu (Chrome, Edge). V souboru, v apk a v exe se neuplatní. */
+if(/(\.github\.io|^localhost)$/.test(location.hostname)&&!self.AndroidApp){const l=document.createElement('link');l.rel='manifest';l.href='app.webmanifest';document.head.append(l);navigator.serviceWorker?.register('sw.js').catch(()=>{});let ask=null;$('instX').innerHTML=ic('x');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});$('instX').onclick=()=>$('inst').hidden=true;
+ $('instGo').onclick=async()=>{if(!ask)return;const q=ask;ask=null;$('inst').hidden=true;try{await q.prompt()}catch(e){toast('Instalace nejde spustit. Zkus ikonu instalace v řádku s adresou.',5000)}};
+ addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('Nainstalováno. Tabuli najdeš mezi aplikacemi.',5000)})}
 applyMode();if(!/^(pen[0-2]|hl)$/.test(tool))tool='pen0';resize();setTool(tool);
 (async()=>{idb=await openDB();try{navigator.storage?.persist?.()}catch(e){}await openBoard(S.last)})();
 }
